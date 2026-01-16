@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kurumi Tokisaki | Nightmare - Zafkiel UI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- 1. CONFIGURACIÓN GLOBAL --- */
+        :root {
+            --primary-red: #990000;       /* Rojo Sangre */
+            --bright-red: #ff0000;        /* Rojo Brillante para efectos */
+            --accent-gold: #D4AF37;       /* Dorado Reloj */
+            --dark-bg: #050505;           /* Negro Profundo */
+            --secondary-bg: #0f0f0f;      /* Negro Secundario */
+            --text-color: #e0e0e0;
+            --glass: rgba(10, 5, 5, 0.9);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            overflow-x: hidden; /* Evita scroll horizontal */
+        }
+
+        h1, h2, h3, .gothic-font {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
+        }
+
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+        button { border: none; outline: none; }
+
+        /* --- 2. FONDO Y EFECTOS --- */
+        .bg-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: 
+                radial-gradient(circle at 15% 50%, rgba(153, 0, 0, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(212, 175, 55, 0.05) 0%, transparent 40%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* --- 3. NAVEGACIÓN --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(153, 0, 0, 0.2);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            color: var(--primary-red);
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(153,0,0,0.6);
+            letter-spacing: 3px;
+        }
+
+        .nav-links { display: flex; gap: 2rem; }
+        
+        .nav-links a {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            position: relative;
+            font-weight: 700;
+        }
+
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -5px; left: 0; width: 0%; height: 2px;
+            background: var(--accent-gold); transition: var(--transition);
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a:hover { color: var(--accent-gold); }
+
+        /* --- 4. HERO SECTION (ZAFKIEL) --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            padding: 0 2rem;
+            overflow: hidden;
+        }
+
+        /* Reloj Gigante de Fondo */
+        .clock-bg {
+            position: absolute;
+            width: 800px; height: 800px;
+            border: 2px solid rgba(212, 175, 55, 0.1);
+            border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            animation: rotateClock 60s linear infinite;
+            z-index: -1;
+        }
+        .clock-bg::before {
+            content: ''; position: absolute; width: 600px; height: 600px;
+            border: 1px solid rgba(153, 0, 0, 0.2); border-radius: 50%;
+            animation: rotateClock 30s linear infinite reverse;
+        }
+
+        .hero-content { z-index: 2; max-width: 900px; }
+
+        .hero h1 {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(180deg, #fff, var(--primary-red));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+        }
+
+        .hero p { font-size: 1.3rem; color: #aaa; margin-bottom: 3rem; letter-spacing: 1px; }
+
+        .btn-main {
+            padding: 1.2rem 3rem;
+            border: 1px solid var(--accent-gold);
+            background: rgba(0,0,0,0.6);
+            color: var(--accent-gold);
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            letter-spacing: 2px;
+        }
+
+        .btn-main:hover {
+            background: var(--accent-gold);
+            color: #000;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+        }
+
+        /* --- 5. SECTIONS --- */
+        section { padding: 8rem 10%; position: relative; }
+        .section-title { text-align: center; margin-bottom: 5rem; }
+        
+        .section-title h2 {
+            font-size: 3rem;
+            color: var(--primary-red);
+            text-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+        
+        .section-title span {
+            color: var(--accent-gold);
+            font-size: 1rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            display: block; margin-top: 10px;
+        }
+
+        /* --- 6. TARJETAS (HABILIDADES) --- */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #151515, #0a0a0a);
+            border: 1px solid #333;
+            padding: 2.5rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-red);
+            box-shadow: 0 10px 40px rgba(153, 0, 0, 0.2);
+        }
+
+        .card i { font-size: 2.5rem; color: var(--primary-red); margin-bottom: 1.5rem; }
+        .card h3 { color: var(--accent-gold); margin-bottom: 1rem; font-size: 1.5rem; }
+        .card p { color: #888; font-size: 0.95rem; }
+
+        /* --- 7. GALERÍA --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        .gallery-item {
+            height: 300px;
+            background: #222;
+            border: 1px solid #333;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .gallery-item img {
+            width: 100%; height: 100%; object-fit: cover;
+            opacity: 0.7; transition: var(--transition);
+        }
+        .gallery-item:hover img { transform: scale(1.1); opacity: 1; }
+
+        /* --- 8. MUSIC PLAYER FLOTANTE --- */
+        .music-control {
+            position: fixed;
+            bottom: 30px; left: 30px;
+            width: 60px; height: 60px;
+            background: rgba(0, 0, 0, 0.9);
+            border: 2px solid var(--primary-red);
+            border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            cursor: pointer;
+            z-index: 2000;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(153, 0, 0, 0.4);
+        }
+
+        .music-control:hover { transform: scale(1.1); border-color: var(--accent-gold); }
+        .music-control i { color: #fff; font-size: 1.2rem; }
+
+        /* Visualizador de ondas */
+        .sound-wave {
+            position: absolute; display: flex; align-items: center; gap: 3px; height: 30px;
+            opacity: 0; transition: opacity 0.3s;
+        }
+        .sound-wave span { width: 3px; background: var(--primary-red); animation: wave 1s infinite ease-in-out; }
+        
+        .music-control.playing .sound-wave { opacity: 1; }
+        .music-control.playing i { opacity: 0; }
+
+        @keyframes wave { 0%, 100% { height: 5px; } 50% { height: 25px; } }
+        .sound-wave span:nth-child(1) { animation-delay: 0.0s; }
+        .sound-wave span:nth-child(2) { animation-delay: 0.2s; }
+        .sound-wave span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes rotateClock { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        /* --- 9. CONTACTO Y FOOTER --- */
+        .contact-box {
+            background: var(--secondary-bg);
+            padding: 3rem;
+            border: 1px solid #333;
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        footer {
+            background: #000;
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid #222;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .nav-links { display: none; } /* Simplificado para móvil */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-overlay"></div>
+
+    <audio id="bg-music" loop>
+        <source src="theme.mp3" type="audio/mp3">
+    </audio>
+
+    <div class="music-control" onclick="toggleMusic()">
+        <i id="music-icon" class="fas fa-volume-mute"></i>
+        <div class="sound-wave">
+            <span></span><span></span><span></span><span></span>
+        </div>
+    </div>
+
+    <nav>
+        <div class="logo">NIGHTMARE</div>
+        <ul class="nav-links">
+            <li><a href="#hero">Origen</a></li>
+            <li><a href="#abilities">Zafkiel</a></li>
+            <li><a href="#gallery">Registros</a></li>
+            <li><a href="#contact">Contrato</a></li>
+        </ul>
+    </nav>
+
+    <section id="hero" class="hero">
+        <div class="clock-bg"></div>
+        <div class="hero-content">
+            <h1 class="gothic-font">Kurumi Tokisaki</h1>
+            <p>EL TIEMPO ES VIDA. LA VIDA ES TIEMPO.</p>
+            <button class="btn-main" onclick="startExperience()">ENTRAR AL DOMINIO</button>
+        </div>
+    </section>
+
+    <section id="abilities">
+        <div class="section-title">
+            <h2>Las Doce Balas</h2>
+            <span>EMPERADOR DEL TIEMPO: ZAFKIEL</span>
+        </div>
+        <div class="cards-grid">
+            <div class="card">
+                <i class="fas fa-bolt"></i>
+                <h3>Aleph (I)</h3>
+                <p>Acelera el tiempo del objetivo. Velocidad más allá de la percepción humana.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-hourglass-half"></i>
+                <h3>Bet (II)</h3>
+                <p>Ralentiza el tiempo. El mundo se detiene mientras tú te mueves.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-history"></i>
+                <h3>Dalet (IV)</h3>
+                <p>Rebobina el tiempo. Las heridas desaparecen como si nunca hubieran existido.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-users"></i>
+                <h3>Het (VIII)</h3>
+                <p>Crea un clon temporal. Un ejército de sombras a tu disposición.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-skull"></i>
+                <h3>Yud Bet (XII)</h3>
+                <p>Viaje en el tiempo al pasado. El coste es enorme, pero el poder es absoluto.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <div class="section-title">
+            <h2>Galería Espectral</h2>
+            <span>VISIONES DEL ESPÍRITU</span>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="https://via.placeholder.com/400/330000/FFFFFF?text=Nightmare+Form" alt="Kurumi"></div>
+            <div class="gallery-item"><img src="https://via.placeholder.com/400/550000/FFFFFF?text=School+Uniform" alt="Kurumi"></div>
+            <div class="gallery-item"><img src="https://via.placeholder.com/400/770000/FFFFFF?text=Zafkiel+Eye" alt="Kurumi"></div>
+            <div class="gallery-item"><img src="https://via.placeholder.com/400/990000/FFFFFF?text=Date+A+Live" alt="Kurumi"></div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="section-title">
+            <h2>¿Deseas más tiempo?</h2>
+            <span>CONTACTO DIRECTO</span>
+        </div>
+        <div class="contact-box">
+            <p style="margin-bottom: 2rem; color: #aaa;">"Mi objetivo requiere mucho tiempo... ¿Estás dispuesto a ofrecer el tuyo?"</p>
+            <form onsubmit="event.preventDefault(); alert('Tu tiempo ha sido consumido.');">
+                <input type="email" placeholder="Correo Electrónico" style="width: 100%; padding: 1rem; margin-bottom: 1rem; background: #111; border: 1px solid #333; color: white;">
+                <button class="btn-main" style="width: 100%;">ENVIAR OFRENDA</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Nightmare Domain. Creado por Angel en Kali Linux.</p>
+    </footer>
+
+    <script>
+        // --- LÓGICA DE MÚSICA ---
+        const music = document.getElementById('bg-music');
+        const musicBtn = document.querySelector('.music-control');
+        const musicIcon = document.getElementById('music-icon');
+        let isPlaying = false;
+
+        music.volume = 0.4; // Volumen al 40%
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                musicBtn.classList.remove('playing');
+                musicIcon.style.opacity = '1';
+            } else {
+                music.play().catch(e => console.log("Falta interacción previa o archivo no encontrado."));
+                musicBtn.classList.add('playing');
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // --- LÓGICA DE INTERFAZ ---
+        // Navbar cambia al hacer scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) nav.style.background = 'rgba(5, 0, 0, 0.95)';
+            else nav.style.background = 'rgba(0,0,0,0.5)';
+        });
+
+        // Botón Hero
+        function startExperience() {
+            document.getElementById('abilities').scrollIntoView({ behavior: 'smooth' });
+            // Intenta reproducir música si no está sonando
+            if (!isPlaying) toggleMusic();
+        }
+
+        // Animación al aparecer (Scroll Reveal)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        document.querySelectorAll('.card, .gallery-item').forEach((el) => {
+            el.style.opacity = 0;
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
